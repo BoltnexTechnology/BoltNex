@@ -25,3 +25,7 @@ dist-ssr
 
 # Claude Code
 .claude
+
+# Build and review artefacts
+dist-ssr
+redesign-review

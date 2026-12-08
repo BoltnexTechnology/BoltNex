@@ -1,9 +1,11 @@
 {
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/index.html"
-
-        }
-    ]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/aboutUs", "destination": "/about", "permanent": true },
+    { "source": "/aboutus", "destination": "/about", "permanent": true },
+    { "source": "/contactUs", "destination": "/contact", "permanent": true },
+    { "source": "/contactus", "destination": "/contact", "permanent": true },
+    { "source": "/bqueue", "destination": "/products/bqueue", "permanent": true }
+  ]
 }
