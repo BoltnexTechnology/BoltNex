@@ -94,8 +94,8 @@ export default function About() {
           <Reveal className="rounded-[var(--radius-card)] border border-line p-8 md:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Our mission</p>
             <p className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
-              To develop intelligent, accessible digital products that solve real-world challenges and improve everyday
-              experiences.
+              To develop intelligent, accessible digital products that solve{" "}
+              <span className="whitespace-nowrap">real-world</span> challenges and improve everyday experiences.
             </p>
           </Reveal>
           <Reveal delay={100} className="rounded-[var(--radius-card)] border border-line p-8 md:p-10">
@@ -138,8 +138,11 @@ export default function About() {
         <SectionHeading id="company-title" eyebrow="Company information" title="Boltnex Technology Ltd" />
         <Container className="mt-10 max-w-none px-0 md:px-0">
           <dl className="grid max-w-3xl gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
-            {FACTS.map((fact) => (
-              <div key={fact.label} className="bg-paper p-6">
+            {FACTS.map((fact, i) => (
+              <div
+                key={fact.label}
+                className={i === FACTS.length - 1 && FACTS.length % 2 === 1 ? "bg-paper p-6 sm:col-span-2" : "bg-paper p-6"}
+              >
                 <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-slate">{fact.label}</dt>
                 <dd className="mt-1 text-ink">{fact.value}</dd>
               </div>
