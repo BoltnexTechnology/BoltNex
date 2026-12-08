@@ -82,9 +82,9 @@ const Footer = () => {
             Product
           </p>
           <div className="space-y-2.5 text-sm">
-            <a href={`${AppRoutes.home}#bqueue`} className={`block ${linkStyle}`}>
-              BQueue
-            </a>
+            <p className={linkStyle}>
+              <Link to={AppRoutes.bqueue}>BQueue</Link>
+            </p>
             <p className={linkStyle}>
               <Link to={AppRoutes.contactUs}>Request a Demo</Link>
             </p>

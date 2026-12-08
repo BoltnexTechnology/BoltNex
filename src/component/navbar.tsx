@@ -27,6 +27,7 @@ const Navbar = () => {
       paths: [AppRoutes.home],
       to: AppRoutes.home,
     },
+    { label: "Products", paths: [AppRoutes.bqueue], to: AppRoutes.bqueue },
     { label: "About us", paths: [AppRoutes.aboutUs], to: AppRoutes.aboutUs },
     { label: "Careers", paths: [AppRoutes.careers], to: AppRoutes.careers },
   ];

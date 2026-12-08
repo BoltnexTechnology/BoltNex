@@ -6,19 +6,19 @@ const values = [
     icon: Clock3,
     accent: "bg-[#E0E6F8] text-bolts-blue",
     title: "Time back for owners",
-    desc: "Less time spent managing queues and admin, more time spent serving customers.",
+    desc: "Less time on manual admin and firefighting, more time spent on what actually grows the business.",
   },
   {
     icon: ShieldCheck,
     accent: "bg-[#DDF6DD] text-[#10BC35]",
-    title: "Fewer walkaways",
-    desc: "Customers who can see the wait are far more likely to stay for it.",
+    title: "Fewer costly gaps",
+    desc: "Small inefficiencies compound. The right software catches them before they cost revenue or trust.",
   },
   {
     icon: Heart,
     accent: "bg-[#F6E5E5] text-[#FF734D]",
-    title: "Stronger customer trust",
-    desc: "Transparency about wait and availability builds confidence before a customer even arrives.",
+    title: "Stronger customer relationships",
+    desc: "Clear, reliable operations build confidence with every customer interaction.",
   },
 ];
 

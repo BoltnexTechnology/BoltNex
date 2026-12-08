@@ -65,7 +65,7 @@ const cards: Card[] = [
   },
 ];
 
-const Testimony: React.FC = () => {
+const Features: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
@@ -179,4 +179,4 @@ const Testimony: React.FC = () => {
   );
 };
 
-export default Testimony;
+export default Features;

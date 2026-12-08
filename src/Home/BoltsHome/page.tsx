@@ -1,8 +1,7 @@
 import Hero from "./component/Hero";
 import MissionStrip from "./component/missionStrip";
+import Products from "./component/products";
 import AboutBoltNet from "./component/aboutBoltNet";
-import FlagShipProject from "./component/flagShipProject";
-import FocusAreas from "./component/focusAreas";
 import MarketOppurtunity from "./component/marketOppurtunity";
 import FutureVision from "./component/futureVision";
 import Team from "./component/team";
@@ -14,10 +13,9 @@ const BoltsHome = () => {
         <Hero />
       </div>
       <MissionStrip />
-      <FocusAreas />
       <div className="px-24 max-xl:px-10 max-md:px-5">
+        <Products />
         <AboutBoltNet />
-        <FlagShipProject />
         <MarketOppurtunity />
         <FutureVision />
         <Team />
