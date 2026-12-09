@@ -16,6 +16,7 @@ previews receive real HTML.
 | `npm run lint` | ESLint |
 | `npm test` | Vitest smoke, configuration and SEO tests |
 | `npm run check:dist` | Verifies the built output as a crawler sees it (raw HTML, metadata, structured data, internal links, sitemap, redirects). Add `-- --external` to also fetch every external URL |
+| `npm run check:deployed -- <url>` | Black-box check of a deployed preview or production site over HTTP (routes, titles, canonicals, 308 redirects, real 404, sitemap, robots). Sends no form data |
 | `node scripts/serve-dist.mjs [port]` | Serves `dist/` the way Vercel will: clean URLs, real 404 status, 308 redirects |
 
 ## Structure
