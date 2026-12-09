@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   getLifecycleLabel,
+  getNotices,
+  getOverview,
   getProduct,
   getPublishedProducts,
+  getSeoDescription,
   resolveCta,
   type Product,
 } from "../content/products";
@@ -32,8 +35,8 @@ describe("product configuration", () => {
 
   it("only shows verified lifecycle statuses", () => {
     expect(getLifecycleLabel(getProduct("bnutri")!)).toBe("Preparing for private beta");
-    // BQueue's public lifecycle has not been confirmed, so no label is shown.
-    expect(getLifecycleLabel(getProduct("bqueue")!)).toBeNull();
+    // Founder confirmed BQueue's public status as "Available".
+    expect(getLifecycleLabel(getProduct("bqueue")!)).toBe("Available");
   });
 
   it("separates website availability from application lifecycle", () => {
@@ -81,5 +84,35 @@ describe("product configuration", () => {
     const bq = getProduct("bqueue")!;
     expect(bq.industries!.length).toBeGreaterThan(3);
     expect(bq.summary.toLowerCase()).not.toMatch(/\b(barber|salon)s? (app|application)\b/);
+  });
+
+  it("supports an Early access status for BNutri without further code changes", () => {
+    const base = getProduct("bnutri")!;
+    const early: Product = { ...base, lifecycle: { status: "early-access", verified: true } };
+    expect(getLifecycleLabel(early)).toBe("Early access");
+    expect(getSeoDescription(early)).toContain("early access");
+    expect(getOverview(early).join(" ")).toContain("currently in early access");
+    expect(getNotices(early)!.join(" ")).toContain("not yet generally available");
+    // Base wording is unchanged while the status is not early access.
+    expect(getOverview(base).join(" ")).toContain("controlled private beta");
+  });
+
+  it("never claims general availability, clinical validation or a deadline for BNutri", () => {
+    const base = getProduct("bnutri")!;
+    const states: Product[] = [
+      base,
+      { ...base, lifecycle: { status: "early-access", verified: true } },
+    ];
+    for (const p of states) {
+      const text = [
+        ...getOverview(p),
+        ...(getNotices(p) ?? []),
+        getSeoDescription(p),
+        p.summary,
+      ]
+        .join(" ")
+        .toLowerCase();
+      expect(text).not.toMatch(/(?<!not yet )generally available|clinically (validated|proven|tested)|31 december|december 31/);
+    }
   });
 });

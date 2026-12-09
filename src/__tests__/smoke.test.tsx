@@ -47,10 +47,10 @@ describe("homepage", () => {
     expect(screen.getByRole("link", { name: /Discover BNutri/ })).toHaveAttribute("href", "/products/bnutri");
   });
 
-  it("shows only the verified BNutri status, and none for BQueue", () => {
+  it("shows the verified lifecycle status of each product", () => {
     renderAt("/");
     expect(screen.getAllByText("Preparing for private beta").length).toBeGreaterThan(0);
-    expect(screen.queryByText("Available")).not.toBeInTheDocument();
+    expect(screen.getAllByText("Available").length).toBeGreaterThan(0);
   });
 
   it("has a primary navigation with the approved items and CTA", () => {
@@ -121,6 +121,19 @@ describe("legacy URLs and 404", () => {
   });
 });
 
+describe("about page", () => {
+  it("uses the founder-approved narrative, mission, vision and approach", () => {
+    renderAt("/about");
+    expect(screen.getByText(/founded on a simple belief/)).toBeInTheDocument();
+    expect(screen.getByText(/uncertainty of waiting for services/)).toBeInTheDocument();
+    expect(screen.getByText(/building technology with purpose/)).toBeInTheDocument();
+    expect(screen.getByText(/To create accessible, intelligent digital products/)).toBeInTheDocument();
+    expect(screen.getByText(/To become a globally recognised technology company building/)).toBeInTheDocument();
+    expect(screen.getByText(/We identify problems worth solving/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("small frictions");
+  });
+});
+
 describe("product pages and external links", () => {
   it("BQueue links to the official site, safely, and says so", () => {
     renderAt("/products/bqueue");
@@ -132,6 +145,7 @@ describe("product pages and external links", () => {
     expect(screen.getByText(/You will leave the Boltnex website/)).toBeInTheDocument();
     expect(screen.getByText("Barbers and salons")).toBeInTheDocument();
     expect(screen.getByText("Clinics")).toBeInTheDocument();
+    expect(screen.getByText("Available")).toBeInTheDocument();
   });
 
   it("BNutri is presented as preparing for private beta, with the verified links", () => {

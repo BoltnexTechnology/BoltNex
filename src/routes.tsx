@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { createRoute } from "./lib/lazy-route";
 import { SITE } from "./content/site";
-import { getPublishedProducts } from "./content/products";
+import { getPublishedProducts, getSeoDescription } from "./content/products";
 import { organizationLd, productLd, websiteLd, type PageSeo } from "./lib/seo";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -113,7 +113,7 @@ const productRoutes: AppRoute[] = getPublishedProducts().map((p) => ({
   seo: {
     path: `/products/${p.slug}`,
     title: `${p.seo.title}${suffix}`,
-    description: p.seo.description,
+    description: getSeoDescription(p),
     jsonLd: [productLd(p)],
   },
 }));

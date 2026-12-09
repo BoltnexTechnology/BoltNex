@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import {
   getLifecycleLabel,
+  getNotices,
+  getOverview,
   getProduct,
   getPublishedProducts,
   resolveCta,
@@ -32,6 +34,7 @@ function CtaButton({ cta, variant }: { cta: ResolvedCta; variant: "primary" | "s
 
 function ProductPageContent({ product }: { product: Product }) {
   const status = getLifecycleLabel(product);
+  const notices = getNotices(product);
   const primary = resolveCta(product, product.ctas.primary);
   const secondary = resolveCta(product, product.ctas.secondary);
   const external = [primary, secondary].filter((c): c is ResolvedCta => Boolean(c?.external));
@@ -109,7 +112,7 @@ function ProductPageContent({ product }: { product: Product }) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <SectionHeading id="overview-title" eyebrow="Overview" title={`What ${product.name} does`} />
           <Reveal className="space-y-5 text-lg text-slate">
-            {product.overview.map((p) => (
+            {getOverview(product).map((p) => (
               <p key={p}>{p}</p>
             ))}
           </Reveal>
@@ -175,13 +178,13 @@ function ProductPageContent({ product }: { product: Product }) {
         </Section>
       )}
 
-      {product.notices && (
+      {notices && (
         <Section aria-labelledby="notices-title">
           <h2 id="notices-title" className="sr-only">
             Important information about {product.name}
           </h2>
           <div role="note" className="max-w-3xl space-y-4 rounded-[var(--radius-card)] border border-line bg-mist p-8 text-slate">
-            {product.notices.map((n) => (
+            {notices.map((n) => (
               <p key={n}>{n}</p>
             ))}
           </div>

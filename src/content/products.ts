@@ -16,6 +16,7 @@ export type ProductLifecycle =
   | "in-development"
   | "preparing-private-beta"
   | "private-beta"
+  | "early-access"
   | "public-beta"
   | "available";
 
@@ -23,6 +24,7 @@ export const LIFECYCLE_LABEL: Record<ProductLifecycle, string> = {
   "in-development": "In development",
   "preparing-private-beta": "Preparing for private beta",
   "private-beta": "Private beta",
+  "early-access": "Early access",
   "public-beta": "Public beta",
   available: "Available",
 };
@@ -53,6 +55,16 @@ export type ProductCta =
   | { kind: "waitlist"; label: string }
   | { kind: "enquiry"; label: string };
 
+/** Copy that depends on the application's lifecycle status. */
+export interface StatusCopy {
+  /** Replaces the product's overview paragraphs. */
+  overview?: string[];
+  /** Replaces the product's notices. */
+  notices?: string[];
+  /** Replaces the meta description. */
+  seoDescription?: string;
+}
+
 export interface Product {
   slug: string;
   name: string;
@@ -69,6 +81,12 @@ export interface Product {
 
   /** Application lifecycle; only displayed when `verified` is true. */
   lifecycle: { status: ProductLifecycle; verified: boolean };
+  /**
+   * Optional wording that follows the lifecycle status, so changing
+   * `lifecycle.status` also updates the overview, notices and meta description.
+   * Statuses without an entry fall back to the base copy.
+   */
+  statusCopy?: Partial<Record<ProductLifecycle, StatusCopy>>;
   /** The product's own website (availability of the site, not of the app). */
   website: VerifiedLink | null;
   /** An existing, functional public waitlist destination, if one is approved. */
@@ -117,9 +135,8 @@ export const products: Product[] = [
       "BQueue brings the two sides of a service experience together. Businesses get a clearer way to run queues, appointments and customer flow. Customers get a clearer way to find a local business, see what it offers and avoid waiting without knowing what is happening.",
       "It is designed for many kinds of business that manage queues and appointments, not a single industry.",
     ],
-    // Founder confirmed the official site; the application lifecycle has not
-    // been confirmed for public display, so no status chip is shown.
-    lifecycle: { status: "available", verified: false },
+    // Founder confirmed (Phase D) that BQueue's public status is "Available".
+    lifecycle: { status: "available", verified: true },
     website: { url: "https://bqueue.com", verified: true, verifiedOn: "2026-12-08" },
     waitlist: null,
     highlights: [
@@ -208,7 +225,24 @@ export const products: Product[] = [
       "Deciding what to eat, week after week, takes more thought than it should. BNutri is designed to take that effort out of everyday meal planning by suggesting meals that fit your preferences, your lifestyle and your goals.",
       "BNutri has been developed and is going through release verification ahead of its first controlled private beta.",
     ],
+    // The final public status ("Preparing for private beta" or "Early access") is
+    // awaiting founder confirmation. Change this one value to switch; the
+    // overview, notices and meta description follow via `statusCopy`.
     lifecycle: { status: "preparing-private-beta", verified: true },
+    statusCopy: {
+      "early-access": {
+        overview: [
+          "Deciding what to eat, week after week, takes more thought than it should. BNutri is designed to take that effort out of everyday meal planning by suggesting meals that fit your preferences, your lifestyle and your goals.",
+          "BNutri is currently in early access. It is not yet generally available.",
+        ],
+        notices: [
+          "BNutri is currently in early access and is not yet generally available. See the BNutri website for the current early access options.",
+          "BNutri provides general nutrition information and meal suggestions. It is not medical advice and does not replace advice from a healthcare professional.",
+        ],
+        seoDescription:
+          "BNutri is an AI-powered nutrition and meal planning application from Boltnex Technology, currently in early access.",
+      },
+    },
     website: { url: "https://bnutri.app", verified: true, verifiedOn: "2026-12-08" },
     // bnutri.app/#join is BNutri's own first-party waitlist (POST /api/waitlist).
     // The destination exists; a real submission has not been exercised.
@@ -265,6 +299,22 @@ export function getPublishedProducts(): Product[] {
 
 export function getProduct(slug: string): Product | undefined {
   return getPublishedProducts().find((p) => p.slug === slug);
+}
+
+function statusCopyFor(product: Product): StatusCopy | undefined {
+  return product.lifecycle.verified ? product.statusCopy?.[product.lifecycle.status] : undefined;
+}
+
+export function getOverview(product: Product): string[] {
+  return statusCopyFor(product)?.overview ?? product.overview;
+}
+
+export function getNotices(product: Product): string[] | undefined {
+  return statusCopyFor(product)?.notices ?? product.notices;
+}
+
+export function getSeoDescription(product: Product): string {
+  return statusCopyFor(product)?.seoDescription ?? product.seo.description;
 }
 
 /** The lifecycle label, or null when the status has not been verified. */

@@ -19,8 +19,7 @@ const APPROACH = [
   },
   {
     title: "Verify before release",
-    description:
-      "We check a product before it reaches users. BNutri, for example, is going through release verification ahead of its first controlled private beta.",
+    description: "We check a product carefully before it reaches users, and keep checking it once it has.",
   },
   {
     title: "Own and operate",
@@ -77,32 +76,52 @@ export default function About() {
 
       <SplitSection title="Why Boltnex exists" tone="mist">
         <p>
-          Everyday life is full of small frictions: waiting without knowing for how long, deciding what to eat, working
-          out what to do next. Each one is minor. Together they take up a surprising amount of time and attention.
+          Boltnex Technology was founded on a simple belief: technology should make everyday life easier, not more
+          complicated.
         </p>
         <p>
-          Boltnex exists to build technology that removes friction like this, thoughtfully and reliably, across more
-          than one industry.
+          We recognise that many of the challenges people and businesses face every day can be addressed through
+          better-designed digital solutions. From the uncertainty of waiting for services to the difficulty of planning
+          everyday meals, we see opportunities to rethink familiar experiences through technology.
+        </p>
+        <p>
+          Our approach begins with understanding real problems, identifying opportunities for improvement and building
+          products that deliver practical value.
+        </p>
+        <p>
+          We are not limited to a single industry. Our ambition is to develop a diverse portfolio of digital products
+          that improve how people live, work and interact with businesses.
+        </p>
+        <p>
+          Through thoughtful engineering, intelligent automation and human-centred design, we are building technology
+          with purpose.
         </p>
       </SplitSection>
 
       <Section aria-labelledby="mission-title">
         <h2 id="mission-title" className="sr-only">
-          Mission and vision
+          Mission, vision and approach
         </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-[var(--radius-card)] border border-line p-8 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Our mission</p>
-            <p className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
-              To develop intelligent, accessible digital products that solve{" "}
+        <div className="grid gap-6 lg:grid-cols-3">
+          <Reveal className="rounded-[var(--radius-card)] border border-line p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Mission</p>
+            <p className="mt-5 font-display text-xl font-semibold leading-snug tracking-tight md:text-2xl">
+              To create accessible, intelligent digital products that solve{" "}
               <span className="whitespace-nowrap">real-world</span> challenges and improve everyday experiences.
             </p>
           </Reveal>
-          <Reveal delay={100} className="rounded-[var(--radius-card)] border border-line p-8 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Our vision</p>
-            <p className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
-              To become a globally recognised technology company creating meaningful digital solutions across multiple
+          <Reveal delay={100} className="rounded-[var(--radius-card)] border border-line p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Vision</p>
+            <p className="mt-5 font-display text-xl font-semibold leading-snug tracking-tight md:text-2xl">
+              To become a globally recognised technology company building meaningful digital solutions across multiple
               industries.
+            </p>
+          </Reveal>
+          <Reveal delay={200} className="rounded-[var(--radius-card)] border border-line p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Approach</p>
+            <p className="mt-5 font-display text-xl font-semibold leading-snug tracking-tight md:text-2xl">
+              We identify problems worth solving, build practical solutions, learn from real users and continuously
+              improve our products.
             </p>
           </Reveal>
         </div>

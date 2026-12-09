@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+const CANONICAL_ORIGIN = "https://boltnex.com";
 const root = process.cwd();
 const dist = path.join(root, "dist");
 const checkExternal = process.argv.includes("--external");
@@ -61,6 +62,22 @@ for (const [route, file] of Object.entries(pages)) {
   if (/data-reveal="hidden"/.test(html)) fail(where("content is hidden in the server HTML"));
   if (/bnutri\.boltnex\.com/.test(html)) fail(where("contains the retired bnutri.boltnex.com URL"));
 
+  if (/31 december|december 31/i.test(html)) fail(where("contains the BNutri early-access deadline"));
+
+  // Every self-referencing absolute URL must use the one canonical origin.
+  const selfUrls = [
+    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1],
+    meta(html, "property", "og:url"),
+    meta(html, "property", "og:image"),
+    meta(html, "name", "twitter:image"),
+  ];
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))
+    for (const [, u] of json.matchAll(/"(?:url|logo|@id)":"(https?:\/\/[^"]+)"/g)) selfUrls.push(u);
+  for (const u of selfUrls) {
+    if (u && new URL(u).origin !== CANONICAL_ORIGIN) fail(where(`URL ${u} is not on ${CANONICAL_ORIGIN}`));
+  }
+  if (/\/\/www\.boltnex\.com/.test(html)) fail(where("references www.boltnex.com"));
+
   // Structured data must parse and avoid unverified claims.
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
@@ -104,6 +121,8 @@ else {
 const sitemap = exists("sitemap.xml") ? read("sitemap.xml") : "";
 for (const route of Object.keys(pages))
   if (!sitemap.includes(`<loc>https://boltnex.com${route === "/" ? "/" : route}</loc>`)) fail(`sitemap missing ${route}`);
+for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g))
+  if (new URL(loc).origin !== CANONICAL_ORIGIN) fail(`sitemap URL ${loc} is not on ${CANONICAL_ORIGIN}`);
 if (sitemap.includes("404")) fail("sitemap must not list the 404 page");
 if (!exists("robots.txt") || !read("robots.txt").includes("Sitemap: https://boltnex.com/sitemap.xml")) fail("robots.txt missing or has no Sitemap line");
 
