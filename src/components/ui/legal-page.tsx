@@ -30,7 +30,7 @@ export function LegalPage({
               <p className="mt-3 text-slate">
                 {SITE.legalName}
                 <br />
-                {SITE.company.registeredOffice}
+                {SITE.location}
                 <br />
                 <a href="mailto:support@boltnex.com" className="text-brand-deep underline hover:text-brand">
                   support@boltnex.com

@@ -102,8 +102,9 @@ describe("navigation journey", () => {
     expect(footer).toHaveTextContent("Company No. 16945866");
     expect(footer).toHaveTextContent("England and Wales");
     expect(footer).toHaveTextContent("support@boltnex.com");
-    expect(footer).toHaveTextContent("7 Park Road, London, United Kingdom, SE25 6LA");
-    expect(footer).toHaveTextContent("ICO registration: ZC159922");
+    expect(footer).toHaveTextContent("Registered office: London, United Kingdom");
+    expect(footer).not.toHaveTextContent("Park Road");
+    expect(footer).not.toHaveTextContent("ZC159922");
   });
 
   it("shows the full company details on the About page", async () => {
@@ -112,7 +113,7 @@ describe("navigation journey", () => {
     const main = screen.getByRole("main");
     expect(main).toHaveTextContent("16945866");
     expect(main).toHaveTextContent("7 Park Road, London, United Kingdom, SE25 6LA");
-    expect(main).toHaveTextContent("ZC159922");
+    expect(main).not.toHaveTextContent("ZC159922");
   });
 });
 
