@@ -3,23 +3,23 @@ import { LegalPage } from "../components/ui/legal-page";
 const sections = [
   {
     title: "Who we are",
-    body: `Boltnex Technology Ltd ("Boltnex", "we", "us") is a company registered in England and Wales (company number 16945866), with a registered office in London, United Kingdom. We are the data controller for the personal information described in this policy. You can contact us at support@boltnex.com.`,
+    body: `Boltnex Technology Ltd ("Boltnex", "we", "us") is a company registered in England and Wales (company number 16945866), with its registered office at 7 Park Road, London, United Kingdom, SE25 6LA. We are registered with the UK Information Commissioner's Office (registration number ZC159922) and are the data controller for the personal information described in this policy. You can contact us at support@boltnex.com. This policy covers this website and our corporate email. Our products, BQueue and BNutri, have their own privacy information on their own websites.`,
   },
   {
     title: "What information we collect",
-    body: `We only collect personal information that you choose to give us directly, through the Contact form or a speculative careers application on this website. Depending on which form you use, this may include your name, email address, business name, business type, and the contents of your message.`,
+    body: `We receive the personal information that you choose to send us, for example by email or by using the Contact form or the "Introduce yourself" button on the Careers page. This may include your name, email address, organisation (if you give one), the subject of your enquiry, and the contents of your message. Our hosting provider also processes some technical information when you visit the website, as described below.`,
   },
   {
     title: "How we collect it",
-    body: `Our Contact and Careers forms don't submit data to us over the internet or store it in a database. Submitting a form opens a pre-filled draft in your own email application, addressed to us. We only receive your information if and when you choose to send that email yourself. This website does not use cookies, analytics, or any third-party tracking technology, so we don't collect information about your visit beyond what you actively choose to send us.`,
+    body: `The Contact form and the Careers button don't submit data to us over the internet or store it in a database. They open a pre-filled draft in your own email application, addressed to us. We only receive your information if and when you choose to send that email yourself, and it is then held in our email system. This website is hosted by Vercel, which, like most hosting providers, automatically processes technical information such as your IP address, the pages requested, your browser type and the time of the request, in order to deliver and secure the website. We don't use this information to identify you. This website does not use cookies, analytics, or any third-party tracking technology.`,
   },
   {
     title: "Why we process it and our lawful basis",
-    body: `We process the information you send us to respond to your enquiry or application. Our lawful basis under UK GDPR is legitimate interest (Article 6(1)(f)), specifically our interest in responding to enquiries you have initiated. We do not use your details for marketing, and we do not sell, rent or share your personal information with third parties.`,
+    body: `We process the information you send us to respond to your enquiry or to hear from you about working with us. Our lawful basis under UK GDPR is legitimate interest (Article 6(1)(f)), specifically our interest in responding to messages you have initiated, and in running a secure website. We do not use the details you send us for marketing, and we do not sell or rent your personal information. We use service providers to operate this website and our email, namely Vercel (hosting) and Zoho Mail (email), and we don't share your information with anyone else except where the law requires it.`,
   },
   {
     title: "How long we keep it",
-    body: `We keep enquiry and application emails for no longer than is reasonably necessary to deal with the matter you contacted us about, after which we delete them.`,
+    body: `We keep emails you send us for no longer than is reasonably necessary to deal with the matter you contacted us about, after which we delete them.`,
   },
   {
     title: "Cookies and tracking",
@@ -36,7 +36,7 @@ const sections = [
 ];
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy" updated="15 July 2026" sections={sections} />
+  <LegalPage title="Privacy Policy" updated="9 December 2026" sections={sections} />
 );
 
 export default PrivacyPolicy;

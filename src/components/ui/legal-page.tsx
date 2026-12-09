@@ -1,3 +1,4 @@
+import { SITE } from "../../content/site";
 import { PageHeader } from "./blocks";
 import { Container } from "./section";
 
@@ -27,9 +28,9 @@ export function LegalPage({
             <div>
               <h2 className="text-xl">Contact us</h2>
               <p className="mt-3 text-slate">
-                Boltnex Technology Ltd
+                {SITE.legalName}
                 <br />
-                London, United Kingdom
+                {SITE.company.registeredOffice}
                 <br />
                 <a href="mailto:support@boltnex.com" className="text-brand-deep underline hover:text-brand">
                   support@boltnex.com

@@ -17,7 +17,9 @@ export const SITE = {
   company: {
     number: "16945866",
     jurisdiction: "England and Wales",
-    registeredOffice: "London, United Kingdom",
+    registeredOffice: "7 Park Road, London, United Kingdom, SE25 6LA",
+    /** Information Commissioner's Office data protection registration number. */
+    icoRegistration: "ZC159922",
   },
   social: [
     { label: "Instagram", href: "https://www.instagram.com/boltnextechnology/" },

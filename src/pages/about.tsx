@@ -51,6 +51,7 @@ const FACTS = [
   { label: "Company number", value: SITE.company.number },
   { label: "Registered in", value: SITE.company.jurisdiction },
   { label: "Registered office", value: SITE.company.registeredOffice },
+  { label: "ICO registration", value: SITE.company.icoRegistration },
   { label: "Contact", value: SITE.email },
 ];
 

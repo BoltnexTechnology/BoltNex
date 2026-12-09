@@ -130,7 +130,8 @@ export default function Footer() {
             </p>
             <p>
               {SITE.legalName} is a company registered in {SITE.company.jurisdiction}. Company No.{" "}
-              {SITE.company.number}. Registered office: {SITE.company.registeredOffice}.
+              {SITE.company.number}. Registered office: {SITE.company.registeredOffice}. ICO
+              registration: {SITE.company.icoRegistration}.
             </p>
           </div>
           <ul className="flex gap-6">

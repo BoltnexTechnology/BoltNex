@@ -102,6 +102,53 @@ describe("navigation journey", () => {
     expect(footer).toHaveTextContent("Company No. 16945866");
     expect(footer).toHaveTextContent("England and Wales");
     expect(footer).toHaveTextContent("support@boltnex.com");
+    expect(footer).toHaveTextContent("7 Park Road, London, United Kingdom, SE25 6LA");
+    expect(footer).toHaveTextContent("ICO registration: ZC159922");
+  });
+
+  it("shows the full company details on the About page", async () => {
+    renderAt("/about");
+    await screen.findByRole("heading", { level: 1 });
+    const main = screen.getByRole("main");
+    expect(main).toHaveTextContent("16945866");
+    expect(main).toHaveTextContent("7 Park Road, London, United Kingdom, SE25 6LA");
+    expect(main).toHaveTextContent("ZC159922");
+  });
+});
+
+describe("existing legal pages", () => {
+  it.each(["/privacy-policy", "/terms-of-use"])("%s carries the verified company details", async (path) => {
+    renderAt(path);
+    await screen.findByRole("heading", { level: 1 });
+    const main = screen.getByRole("main");
+    expect(main).toHaveTextContent("16945866");
+    expect(main).toHaveTextContent("7 Park Road, London, United Kingdom, SE25 6LA");
+    expect(main).toHaveTextContent("support@boltnex.com");
+  });
+
+  it("privacy policy matches the actual site: mailto forms, no cookies, named providers, ICO number", async () => {
+    renderAt("/privacy-policy");
+    await screen.findByRole("heading", { level: 1 });
+    const text = screen.getByRole("main").textContent ?? "";
+    expect(text).toContain("ZC159922");
+    expect(text).toContain("Vercel");
+    expect(text).toContain("Zoho Mail");
+    expect(text).toMatch(/Contact form and the Careers button/);
+    expect(text).not.toMatch(/speculative careers application|business type|Contact and Careers forms/);
+    expect(text).not.toMatch(/share your personal information with third parties/);
+  });
+
+  it.each(["/privacy-policy", "/terms-of-use"])("%s makes no unverified transfer, processor or compliance claims", async (path) => {
+    renderAt(path);
+    await screen.findByRole("heading", { level: 1 });
+    const text = screen.getByRole("main").textContent ?? "";
+    expect(text).not.toMatch(/international transfer|standard contractual|data processing agreement|adequacy|data centre|fully compliant|registered trade ?mark|Cloudflare/i);
+  });
+
+  it("terms describe both products and not just BQueue", async () => {
+    renderAt("/terms-of-use");
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.getByRole("main")).toHaveTextContent("our products, BQueue and BNutri");
   });
 });
 
